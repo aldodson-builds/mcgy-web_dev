@@ -72,6 +72,23 @@ a:hover > .mc-flyer { border-color: rgb(var(--mc-gold)); }
 .mc-flyers b, .mc-flyers small { display: block; }
 .mc-flyers small { color: rgb(var(--mc-muted)); }
 
+/* Social feeds: one panel per network. The feed and its placeholder tiles share one height. */
+.mc-socials { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.mc-social { background: rgb(var(--mc-surface)); border: 1px solid rgb(var(--mc-line)); border-radius: 12px; overflow: hidden; }
+.mc-social-head { display: flex; align-items: center; gap: .7rem; padding: .8rem; border-bottom: 1px solid rgb(var(--mc-line)); }
+.mc-social-head > svg { flex: none; width: 24px; height: 24px; color: rgb(var(--mc-gold)); }
+.mc-social-head > div { min-width: 0; margin-right: auto; }
+.mc-social-head h3 { font-size: 1.1rem; }
+.mc-social-head small { display: block; color: rgb(var(--mc-muted)); overflow-wrap: anywhere; line-height: 1.3; }
+.mc-social-head a { flex: none; padding: .35rem .8rem; border-radius: 999px; background: rgb(var(--mc-accent)); color: #fff; font-size: .85rem; font-weight: 600; }
+.mc-social-head a:hover { filter: brightness(1.12); }
+.mc-social iframe, .mc-social-soon { display: block; width: 100%; height: 460px; border: 0; }
+.mc-social-soon { display: flex; flex-direction: column; gap: .8rem; padding: .8rem; }
+.mc-social-soon > div { flex: 1; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: .6rem; }
+.mc-social-soon span { display: grid; place-items: center; border-radius: 8px; background: linear-gradient(145deg, rgb(var(--mc-purple) / .3), rgb(var(--mc-accent) / .14)); }
+.mc-social-soon svg { width: 30px; height: 30px; color: rgb(var(--mc-text) / .35); }
+.mc-social-soon p { text-align: center; color: rgb(var(--mc-muted)); font-size: .9rem; }
+
 .mc-btn {
     display: inline-block; padding: .65rem 1.2rem;
     border: 1px solid transparent; border-radius: 10px;
@@ -104,4 +121,10 @@ a:hover > .mc-flyer { border-color: rgb(var(--mc-gold)); }
     /* flyers swipe sideways on a phone */
     .mc-flyers { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -1rem; padding-right: 1rem; }
     .mc-flyers > div { flex: 0 0 72%; scroll-snap-align: start; }
+}
+
+/* Social panels swipe sideways when three no longer fit. TikTok's feed needs at least 288px. */
+@media (max-width: 940px) {
+    .mc-socials { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -1rem; padding-right: 1rem; }
+    .mc-social { flex: 0 0 min(88%, 340px); scroll-snap-align: start; }
 }
