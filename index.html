@@ -50,6 +50,11 @@
         // While this is empty, Order and Staff open the demo screens in this file and send nothing to the club.
         const APP_URL = '';
 
+        // Address of the app's API, for example 'https://mc-gyapp-api.onrender.com' (no trailing slash).
+        // Once this is set, weekly events and flyers come from the app's /admin screen and past ones drop off by themselves.
+        // While it is empty, the EVENTS and FLYERS lists below are shown.
+        const API_URL = '';
+
         // --- MOCK DATA ---
         const BOTTLES = [
             { id: 'b1', name: 'Hennessy VSOP', price: '$250', type: 'Cognac', img: 'https://images.unsplash.com/photo-1614316239105-ff2a7e7bc341?w=400&auto=format&fit=crop' },
@@ -65,18 +70,53 @@
             { id: 's4', name: 'Lexi', status: 'Available' },
         ];
 
+        // Weekly events. Also shown if the app's API can't be reached.
         const EVENTS = [
-            { id: 1, title: 'Striptease Thursdays', date: 'Every Thursday' },
-            { id: 2, title: 'You Me & Magic', date: 'Every Friday' },
-            { id: 3, title: 'R&B Sundays', date: 'Every Sunday' },
+            { id: 1, title: 'Striptease Thursdays', when: 'Every Thursday' },
+            { id: 2, title: 'You Me & Magic', when: 'Every Friday' },
+            { id: 3, title: 'R&B Sundays', when: 'Every Sunday' },
         ];
 
-        // Event flyers, shown under Upcoming Events.
+        // Event flyers, shown under Upcoming Events. Only used while API_URL is empty.
         const FLYERS = [
             { title: 'We Own the City', when: 'Saturday 14 November, 8 PM', img: 'resources/images/flyer-we-own-the-city.jpg', bg: '#0b0a1c', link: 'https://www.tiktok.com/@magiccitygy/photo/7708134946883292446' },
             { title: 'Wild Thoughts', when: 'Halloween Saturday, 31 October, 8 PM', img: 'resources/images/flyer-wild-thoughts.jpg', bg: '#1a1512', link: 'https://www.tiktok.com/@magiccitygy/video/7702910882552007967' },
             { title: 'Georgetown', when: 'Watch the video', img: 'resources/images/flyer-georgetown.jpg', bg: '#d00000', link: 'https://www.tiktok.com/@magiccitygy/video/7702502167915089182' },
         ];
+
+        const DAYS = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+
+        // Turns an event from the app into the same shape as the lists above.
+        const fromApp = (e) => {
+            const day = DAYS[(e.day || '').trim().toLowerCase().slice(0, 3)];
+            const when = e.date
+                ? new Date(e.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '')
+                : day ? `Every ${day}` : e.day;
+            const img = (e.image_url || '').startsWith('/api/') ? API_URL + e.image_url : e.image_url;
+            return { id: e.id, title: e.title, desc: e.description, when: e.time ? `${when}, ${e.time}` : when, img, link: e.link || img };
+        };
+
+        // flyers is null while they load, or if the app can't be reached.
+        const useEvents = () => {
+            const [events, setEvents] = useState({ weekly: EVENTS, flyers: API_URL ? null : FLYERS });
+            useEffect(() => {
+                if (!API_URL) return;
+                fetch(`${API_URL}/api/events`)
+                    .then(r => r.ok ? r.json() : Promise.reject(new Error(`Events: ${r.status}`)))
+                    .then(list => setEvents({
+                        weekly: list.filter(e => !e.date).map(fromApp),
+                        flyers: list.filter(e => e.date).map(fromApp),
+                    }))
+                    .catch(err => console.warn('Could not load events from the app', err));
+            }, []);
+            return events;
+        };
+
+        // Tapping a flyer opens its post if it has one, otherwise the full-size flyer.
+        const Flyer = ({ f }) => {
+            const face = <span className="mc-flyer" style={{ background: f.bg }}>{f.img ? <img src={f.img} alt={`${f.title} flyer`} loading="lazy" /> : <b>{f.title}</b>}</span>;
+            return f.link ? <a href={f.link} target="_blank" rel="noopener noreferrer">{face}</a> : face;
+        };
 
         // --- ICONS ---
         const GlassIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 22h16"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg>;
@@ -87,6 +127,7 @@
         const App = () => {
             const [view, setView] = useState('home'); // home, order, staff
             const [orders, setOrders] = useState([]);
+            const { weekly, flyers } = useEvents();
             const [isAuthenticated, setIsAuthenticated] = useState(false); // Staff authentication state
             
             // Order Form State
@@ -194,28 +235,32 @@
 
                     <section id="events" className="mc-section">
                         <p className="mc-eyebrow">What's on</p>
-                        <h2>Every <em>week</em></h2>
+                        {weekly.length > 0 && <h2>Every <em>week</em></h2>}
                         <div className="mc-nights">
-                            {EVENTS.map(ev => (
+                            {weekly.map(ev => (
                                 <div key={ev.id}>
-                                    <span className="mc-tag">{ev.date}</span>
+                                    {ev.img && <Flyer f={ev} />}
+                                    <span className="mc-tag">{ev.when}</span>
                                     <h3>{ev.title}</h3>
                                     {ev.desc && <p>{ev.desc}</p>}
                                 </div>
                             ))}
                         </div>
 
-                        <h2 className="mc-sub">Upcoming <em>Events</em></h2>
-                        <p className="mc-note">Tap a flyer for the full post.</p>
-                        <div className="mc-flyers">
-                            {FLYERS.map(f => (
-                                <a key={f.title} href={f.link} target="_blank" rel="noopener noreferrer">
-                                    <span className="mc-flyer" style={{ background: f.bg }}><img src={f.img} alt={`${f.title} flyer`} loading="lazy" /></span>
-                                    <b>{f.title}</b>
-                                    <small>{f.when}</small>
-                                </a>
-                            ))}
-                        </div>
+                        {flyers && <>
+                            <h2 className="mc-sub">Upcoming <em>Events</em></h2>
+                            <p className="mc-note">{flyers.length ? 'Tap a flyer to open it.' : 'New flyers are coming soon. Check back.'}</p>
+                            <div className="mc-flyers">
+                                {flyers.map(f => (
+                                    <div key={f.id || f.title}>
+                                        <Flyer f={f} />
+                                        <b>{f.title}</b>
+                                        <small>{f.when}</small>
+                                        {f.desc && <small>{f.desc}</small>}
+                                    </div>
+                                ))}
+                            </div>
+                        </>}
                     </section>
 
                     <section id="gallery" className="mc-section">
