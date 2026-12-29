@@ -1,45 +1,107 @@
-        body {
-            background-color: #000000;
-            background-image: radial-gradient(circle at 50% 0%, #1a0000 0%, #000000 80%);
-            color: #e5e5e5;
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
+/* Shared look with the Magic City app (mc-gyapp/frontend/src/styles.css).
+   Both use the same red, purple and gold. The website leads with red and black, the app with purple and gold.
+   Change a colour here and the whole page follows. Values are red green blue. */
+:root {
+    --mc-bg: 5 5 5;
+    --mc-surface: 20 17 17;
+    --mc-text: 245 241 240;
+    --mc-muted: 176 165 165;
+    --mc-accent: 225 6 0;
+    --mc-purple: 139 47 201;
+    --mc-gold: 212 175 55;
+    --mc-line: 58 34 58;
+    --mc-blend: linear-gradient(90deg, rgb(var(--mc-accent)), rgb(var(--mc-purple)), rgb(var(--mc-gold)));
+    color-scheme: dark;
+}
 
-        /* Neon & Gold Effects */
-        .neon-text {
-            color: #fff;
-            text-shadow: 0 0 5px #e10600, 0 0 15px #e10600, 0 0 30px #e10600;
-        }
-        .neon-border {
-            border-color: #e10600;
-            box-shadow: 0 0 10px rgba(225, 6, 0, 0.5), inset 0 0 10px rgba(225, 6, 0, 0.3);
-        }
-        .neon-border:hover {
-            box-shadow: 0 0 20px rgba(225, 6, 0, 0.8), inset 0 0 15px rgba(225, 6, 0, 0.5);
-        }
-        
-        .gold-text {
-            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
+body {
+    margin: 0;
+    background: rgb(var(--mc-bg));
+    color: rgb(var(--mc-text));
+    font: 16px/1.55 "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+body h1, body h2, body h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.2; }
 
-        .gold-border {
-            border-color: #d4af37;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-        }
+/* Navigation: same bar and pills as the app */
+.mc-nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .75rem;
+    padding: .4rem 1rem;
+    background: rgb(var(--mc-surface));
+    border-bottom: 2px solid;
+    border-image: var(--mc-blend) 1;
+}
+.mc-brand { flex: none; }
+.mc-brand img { display: block; height: 52px; width: auto; }
+.mc-links { display: flex; gap: .25rem; margin-left: auto; overflow-x: auto; }
+.mc-links button { padding: .4rem .7rem; border-radius: 999px; white-space: nowrap; font-size: .9rem; }
+.mc-links button:hover { background: rgb(var(--mc-line)); }
+.mc-links button.active { background: rgb(var(--mc-accent)); color: #fff; }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #111; }
-        ::-webkit-scrollbar-thumb { background: #e10600; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #ff1a1a; }
+/* Two-tone headings: white with a gold italic word */
+em { color: rgb(var(--mc-gold)); }
+.mc-eyebrow { color: rgb(var(--mc-gold)); font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 
-        .glass-panel {
-            background: rgba(17, 17, 17, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.05);
-        }
+/* Hero: a blurred copy of the banner fills the width behind the full picture */
+.mc-hero { position: relative; overflow: hidden; isolation: isolate; text-align: center; }
+.mc-hero::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: url(images/banner-stage.jpg) center / cover; filter: blur(28px) brightness(.45); }
+.mc-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 35%, rgb(var(--mc-bg)) 92%); }
+.mc-hero > img { display: block; width: min(100%, 112vh, 1100px); margin: 0 auto; aspect-ratio: 1366 / 768; object-fit: cover; box-shadow: 0 0 60px rgb(var(--mc-purple) / .45); }
+.mc-hero-text { padding: 1.5rem 1rem 2.5rem; }
+.mc-hero-text h1 { font-size: clamp(1.9rem, 5.5vw, 3.4rem); margin: .35rem 0 .6rem; }
+.mc-hero-text h1 + p { color: rgb(var(--mc-text) / .85); max-width: 36rem; margin: 0 auto 1.25rem; }
+.mc-actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+
+.mc-section { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1rem; scroll-margin-top: 5rem; }
+.mc-section h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: .2rem 0 1rem; }
+.mc-section .mc-sub { margin-top: 2.75rem; margin-bottom: .2rem; }
+.mc-note { color: rgb(var(--mc-muted)); margin-bottom: 1rem; }
+
+/* Weekly nights: one divided row, no boxes */
+.mc-nights { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem 2rem; }
+.mc-nights > div { border-top: 1px solid rgb(var(--mc-line)); padding-top: 1rem; }
+.mc-nights h3 { font-size: 1.25rem; margin: .5rem 0 .2rem; }
+.mc-nights p { color: rgb(var(--mc-muted)); font-size: .9rem; }
+
+/* Flyers: same size frame for every flyer, and nothing on a flyer is cut off */
+.mc-flyers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.mc-flyers a:hover .mc-flyer { border-color: rgb(var(--mc-gold)); }
+.mc-flyer { display: block; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid rgb(var(--mc-line)); border-radius: 12px; margin-bottom: .6rem; }
+.mc-flyer img { width: 100%; height: 100%; object-fit: contain; }
+.mc-flyers b, .mc-flyers small { display: block; }
+.mc-flyers small { color: rgb(var(--mc-muted)); }
+
+.mc-btn {
+    display: inline-block; padding: .65rem 1.2rem;
+    border: 1px solid transparent; border-radius: 10px;
+    background: rgb(var(--mc-accent)); color: #fff; font-weight: 600; cursor: pointer;
+}
+.mc-btn:hover { filter: brightness(1.12); }
+.mc-btn.alt { background: rgb(var(--mc-purple) / .25); border-color: rgb(var(--mc-purple)); color: rgb(var(--mc-text)); }
+.mc-tag { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: rgb(var(--mc-gold)); color: #1c1414; font-size: .75rem; font-weight: 700; }
+
+.glass-panel { background: rgb(var(--mc-surface)); border: 1px solid rgb(var(--mc-line)); }
+.gold-text { color: rgb(var(--mc-gold)); }
+.neon-text { color: #fff; text-shadow: 0 0 5px rgb(var(--mc-accent)), 0 0 15px rgb(var(--mc-accent)); }
+.neon-border { border-color: rgb(var(--mc-accent)); }
+
+/* The Guyana banner has a black background, so the footer is black too */
+.mc-footer { background: #000; border-top: 2px solid; border-image: var(--mc-blend) 1; padding: 1rem 1rem 2rem; text-align: center; }
+.mc-footer img { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+/* Address and social links */
+.mc-find { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 4rem; margin: 0 0 1.5rem; font-size: .95rem; }
+.mc-find b, .mc-find span, .mc-find a { display: block; padding: .15rem 0; }
+.mc-find b { color: rgb(var(--mc-gold)); }
+.mc-find a { text-decoration: underline; text-underline-offset: 3px; }
+.mc-footer p { color: rgb(var(--mc-muted)); font-size: .85rem; }
+
+/* Small phones: logo on its own row, links below, so nothing is hidden */
+@media (max-width: 640px) {
+    .mc-nav { flex-wrap: wrap; justify-content: center; gap: .25rem; }
+    .mc-links { width: 100%; margin: 0; justify-content: space-between; }
+    .mc-brand img { height: 46px; }
+    /* flyers swipe sideways on a phone */
+    .mc-flyers { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -1rem; padding-right: 1rem; }
+    .mc-flyers a { flex: 0 0 72%; scroll-snap-align: start; }
+}
