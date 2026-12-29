@@ -66,8 +66,8 @@ em { color: rgb(var(--mc-gold)); }
 
 /* Flyers: same size frame for every flyer, and nothing on a flyer is cut off */
 .mc-flyers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-.mc-flyers a:hover .mc-flyer { border-color: rgb(var(--mc-gold)); }
-.mc-flyer { display: block; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid rgb(var(--mc-line)); border-radius: 12px; margin-bottom: .6rem; }
+a:hover > .mc-flyer { border-color: rgb(var(--mc-gold)); }
+.mc-flyer { display: grid; grid-template: 100% / 100%; place-items: center; text-align: center; color: rgb(var(--mc-gold)); background: #000; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid rgb(var(--mc-line)); border-radius: 12px; margin-bottom: .6rem; }
 .mc-flyer img { width: 100%; height: 100%; object-fit: contain; }
 .mc-flyers b, .mc-flyers small { display: block; }
 .mc-flyers small { color: rgb(var(--mc-muted)); }
@@ -103,5 +103,5 @@ em { color: rgb(var(--mc-gold)); }
     .mc-brand img { height: 46px; }
     /* flyers swipe sideways on a phone */
     .mc-flyers { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -1rem; padding-right: 1rem; }
-    .mc-flyers a { flex: 0 0 72%; scroll-snap-align: start; }
+    .mc-flyers > div { flex: 0 0 72%; scroll-snap-align: start; }
 }
