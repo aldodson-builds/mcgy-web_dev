@@ -1,45 +1,69 @@
-        body {
-            background-color: #000000;
-            background-image: radial-gradient(circle at 50% 0%, #1a0000 0%, #000000 80%);
-            color: #e5e5e5;
-            font-family: 'Inter', sans-serif;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
+/* Shared look with the Magic City app (mc-gyapp/frontend/src/styles.css).
+   Change a colour here and the whole page follows. Values are red green blue. */
+:root {
+    --mc-bg: 5 5 5;
+    --mc-surface: 20 17 17;
+    --mc-text: 245 241 240;
+    --mc-muted: 176 165 165;
+    --mc-accent: 225 6 0;
+    --mc-gold: 212 175 55;
+    --mc-line: 51 38 38;
+    color-scheme: dark;
+}
 
-        /* Neon & Gold Effects */
-        .neon-text {
-            color: #fff;
-            text-shadow: 0 0 5px #e10600, 0 0 15px #e10600, 0 0 30px #e10600;
-        }
-        .neon-border {
-            border-color: #e10600;
-            box-shadow: 0 0 10px rgba(225, 6, 0, 0.5), inset 0 0 10px rgba(225, 6, 0, 0.3);
-        }
-        .neon-border:hover {
-            box-shadow: 0 0 20px rgba(225, 6, 0, 0.8), inset 0 0 15px rgba(225, 6, 0, 0.5);
-        }
-        
-        .gold-text {
-            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
+body {
+    margin: 0;
+    background: rgb(var(--mc-bg));
+    color: rgb(var(--mc-text));
+    font: 16px/1.55 "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+body h1, body h2, body h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.2; }
 
-        .gold-border {
-            border-color: #d4af37;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
-        }
+/* Navigation: same bar and pills as the app */
+.mc-nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: .75rem;
+    padding: .4rem 1rem;
+    background: rgb(var(--mc-surface));
+    border-bottom: 1px solid rgb(var(--mc-line));
+}
+.mc-brand { flex: none; }
+.mc-brand img { display: block; height: 52px; width: auto; }
+.mc-links { display: flex; gap: .25rem; margin-left: auto; overflow-x: auto; }
+.mc-links button { padding: .4rem .7rem; border-radius: 999px; white-space: nowrap; font-size: .9rem; }
+.mc-links button:hover { background: rgb(var(--mc-line)); }
+.mc-links button.active { background: rgb(var(--mc-accent)); color: #fff; }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #111; }
-        ::-webkit-scrollbar-thumb { background: #e10600; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #ff1a1a; }
+/* Hero banner */
+.mc-hero { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 0; text-align: center; }
+.mc-hero > img { display: block; width: 100%; aspect-ratio: 1366 / 768; object-fit: cover; border-radius: 16px; }
+.mc-hero-text { padding: 1.5rem 0 .5rem; }
+.mc-hero-text h1 { font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 700; margin-bottom: .5rem; }
+.mc-hero-text p { color: rgb(var(--mc-muted)); max-width: 36rem; margin: 0 auto 1.25rem; }
 
-        .glass-panel {
-            background: rgba(17, 17, 17, 0.8);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.05);
-        }
+.mc-btn {
+    display: inline-block; padding: .65rem 1.2rem;
+    border: 1px solid transparent; border-radius: 10px;
+    background: rgb(var(--mc-accent)); color: #fff; font-weight: 600; cursor: pointer;
+}
+.mc-btn:hover { filter: brightness(1.12); }
+.mc-btn.alt { background: transparent; border-color: rgb(var(--mc-line)); color: rgb(var(--mc-text)); }
+.mc-tag { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: rgb(var(--mc-gold)); color: #1c1414; font-size: .75rem; font-weight: 700; }
+
+.glass-panel { background: rgb(var(--mc-surface)); border: 1px solid rgb(var(--mc-line)); }
+.gold-text { color: rgb(var(--mc-gold)); }
+.neon-text { color: #fff; text-shadow: 0 0 5px rgb(var(--mc-accent)), 0 0 15px rgb(var(--mc-accent)); }
+.neon-border { border-color: rgb(var(--mc-accent)); }
+
+/* The Guyana banner has a black background, so the footer is black too */
+.mc-footer { background: #000; border-top: 1px solid rgb(var(--mc-line)); padding: 1rem 1rem 2rem; text-align: center; }
+.mc-footer img { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+.mc-footer p { color: rgb(var(--mc-muted)); font-size: .85rem; }
+
+/* Small phones: logo on its own row, links below, so nothing is hidden */
+@media (max-width: 640px) {
+    .mc-nav { flex-wrap: wrap; justify-content: center; gap: .25rem; }
+    .mc-links { width: 100%; margin: 0; justify-content: space-between; }
+    .mc-brand img { height: 46px; }
+}
