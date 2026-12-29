@@ -71,6 +71,13 @@
             { id: 3, title: 'VIP Gold Edition', date: 'Last Saturday of the Month', desc: 'Exclusive bottle service event.' },
         ];
 
+        // Past events. Newest first.
+        const FLYERS = [
+            { title: 'We Own the City', when: 'Saturday 14 November, 8 PM', img: 'resources/images/flyer-we-own-the-city.jpg', bg: '#0b0a1c', link: 'https://www.tiktok.com/@magiccitygy/photo/7708134946883292446' },
+            { title: 'Wild Thoughts', when: 'Halloween Saturday, 31 October, 8 PM', img: 'resources/images/flyer-wild-thoughts.jpg', bg: '#1a1512', link: 'https://www.tiktok.com/@magiccitygy/video/7702910882552007967' },
+            { title: 'Georgetown', when: 'Watch the video', img: 'resources/images/flyer-georgetown.jpg', bg: '#d00000', link: 'https://www.tiktok.com/@magiccitygy/video/7702502167915089182' },
+        ];
+
         // --- ICONS ---
         const GlassIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 22h16"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/></svg>;
         const VideoIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>;
@@ -151,62 +158,89 @@
             const Footer = () => (
                 <footer className="mc-footer">
                     <img src="resources/images/banner-guyana.jpg" alt="Magic City Guyana" loading="lazy" />
-                    <p>&copy; 2026 Magic City Guyana. All Rights Reserved.</p>
+                    <div className="mc-find">
+                        <div>
+                            <b>Find us</b>
+                            <span>139 Garnett Street, Kitty, Georgetown</span>
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=139+Garnett+Street%2C+Kitty%2C+Georgetown%2C+Guyana" target="_blank" rel="noopener noreferrer">Get directions</a>
+                        </div>
+                        <div>
+                            <b>Follow</b>
+                            <a href="https://www.instagram.com/themagicinthecity/" target="_blank" rel="noopener noreferrer">Instagram @themagicinthecity</a>
+                            <a href="https://www.tiktok.com/@magiccitygy" target="_blank" rel="noopener noreferrer">TikTok @magiccitygy</a>
+                        </div>
+                    </div>
+                    <p>Adults only, 18+. &copy; 2026 Magic City Guyana.</p>
                 </footer>
             );
 
             const HomeView = () => (
                 <div>
-                    {/* Hero banner. The logo is part of the picture. */}
+                    {/* Hero. The logo is part of the picture, so the picture is never cropped. */}
                     <section className="mc-hero">
                         <img src="resources/images/banner-stage.jpg" alt="Magic City" />
                         <div className="mc-hero-text">
-                            <h1>The Blueprint of Premium Nightlife</h1>
-                            <p>Nightclub and lounge. Order bottles and drinks from your table and choose who brings them.</p>
-                            <button onClick={() => go('order')} className="mc-btn">Order now</button>{' '}
-                            {APP_URL && <button onClick={() => go('reservations')} className="mc-btn alt">Reserve a table</button>}
+                            <p className="mc-eyebrow">Georgetown after dark</p>
+                            <h1>The Blueprint of <em>Premium Nightlife</em></h1>
+                            <p>Order bottles and drinks from your table and choose who brings them.</p>
+                            <div className="mc-actions">
+                                <button onClick={() => go('order')} className="mc-btn">Order now</button>
+                                {APP_URL
+                                    ? <button onClick={() => go('reservations')} className="mc-btn alt">Reserve a table</button>
+                                    : <button onClick={() => go('events')} className="mc-btn alt">See what's on</button>}
+                            </div>
                         </div>
                     </section>
 
-                    {/* Events & VIP Section */}
-                    <div className="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10">
-                        <div id="events" className="scroll-mt-24">
-                            <h2 className="text-3xl text-white mb-6">Upcoming Events</h2>
-                            <div className="space-y-6">
-                                {EVENTS.map(ev => (
-                                    <div key={ev.id} className="glass-panel p-6 rounded-xl border border-white/5 hover:border-mcgy-red transition duration-300">
-                                        <span className="mc-tag">{ev.date}</span>
-                                        <h3 className="text-xl text-white mt-2 mb-1">{ev.title}</h3>
-                                        <p className="text-gray-400 text-sm font-light">{ev.desc}</p>
-                                    </div>
-                                ))}
-                            </div>
+                    <section id="events" className="mc-section">
+                        <p className="mc-eyebrow">What's on</p>
+                        <h2>Every <em>week</em></h2>
+                        <div className="mc-nights">
+                            {EVENTS.map(ev => (
+                                <div key={ev.id}>
+                                    <span className="mc-tag">{ev.date}</span>
+                                    <h3>{ev.title}</h3>
+                                    <p>{ev.desc}</p>
+                                </div>
+                            ))}
                         </div>
-                        
-                        <div id="gallery" className="scroll-mt-24">
-                            <h2 className="text-3xl text-white mb-6">VIP Gallery</h2>
-                            <div className="grid grid-cols-2 gap-4">
-                                <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=500&auto=format&fit=crop" className="rounded-xl h-48 w-full object-cover opacity-70 hover:opacity-100 transition duration-300 border border-white/10" alt="Club Scene" />
-                                <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?w=500&auto=format&fit=crop" className="rounded-xl h-48 w-full object-cover opacity-70 hover:opacity-100 transition duration-300 border border-white/10" alt="VIP Bottles" />
-                                <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=500&auto=format&fit=crop" className="rounded-xl h-48 w-full object-cover opacity-70 hover:opacity-100 transition duration-300 border border-white/10" alt="Party" />
-                                <img src="https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?w=500&auto=format&fit=crop" className="rounded-xl h-48 w-full object-cover opacity-70 hover:opacity-100 transition duration-300 border border-white/10" alt="Drinks" />
-                            </div>
+
+                        <h2 className="mc-sub">From the <em>flyers</em></h2>
+                        <p className="mc-note">Past nights at Magic City. Tap a flyer for the original post.</p>
+                        <div className="mc-flyers">
+                            {FLYERS.map(f => (
+                                <a key={f.title} href={f.link} target="_blank" rel="noopener noreferrer">
+                                    <span className="mc-flyer" style={{ background: f.bg }}><img src={f.img} alt={`${f.title} flyer`} loading="lazy" /></span>
+                                    <b>{f.title}</b>
+                                    <small>{f.when}</small>
+                                </a>
+                            ))}
                         </div>
-                    </div>
+                    </section>
+
+                    <section id="gallery" className="mc-section">
+                        <h2>VIP <em>gallery</em></h2>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=500&auto=format&fit=crop" className="rounded-xl h-40 md:h-52 w-full object-cover opacity-70 hover:opacity-100 transition duration-300 border border-white/10" alt="Club Scene" />
+                            <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?w=500&auto=format&fit=crop" className="rounded-xl h-40 md:h-52 w-full object-cover opacity-70 hover:opacity-100 transition duration-300 border border-white/10" alt="VIP Bottles" />
+                            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=500&auto=format&fit=crop" className="rounded-xl h-40 md:h-52 w-full object-cover opacity-70 hover:opacity-100 transition duration-300 border border-white/10" alt="Party" />
+                            <img src="https://images.unsplash.com/photo-1516997121675-4c2d1684aa3e?w=500&auto=format&fit=crop" className="rounded-xl h-40 md:h-52 w-full object-cover opacity-70 hover:opacity-100 transition duration-300 border border-white/10" alt="Drinks" />
+                        </div>
+                    </section>
 
                     {/* Phone a Barbie Section (Bottom) */}
-                    <div className="w-full bg-mcgy-dark py-16 border-y border-white/10 relative overflow-hidden">
+                    <div className="w-full bg-mcgy-dark py-12 border-y border-white/10 relative overflow-hidden">
                         <div className="absolute right-0 top-0 w-full md:w-1/2 h-full bg-gradient-to-l from-mcgy-purple/50 to-transparent pointer-events-none"></div>
                         <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
-                            <div className="inline-flex items-center justify-center p-6 bg-black rounded-full border-2 border-mcgy-red mb-8 neon-border text-mcgy-red">
+                            <div className="inline-flex items-center justify-center p-4 bg-black rounded-full border-2 border-mcgy-red mb-5 neon-border text-mcgy-red">
                                 <VideoIcon />
                             </div>
                             <h2 className="text-4xl md:text-5xl text-white mb-6">Phone a <span className="text-mcgy-red neon-text">Barbie</span></h2>
-                            <p className="text-gray-300 text-lg md:text-2xl mb-12 max-w-3xl mx-auto font-light tracking-wide">
+                            <p className="text-gray-300 text-base md:text-lg mb-8 max-w-2xl mx-auto font-light tracking-wide">
                                 Experience the allure of Magic City from anywhere. Connect with our exclusive Barbies for a private, premium video chat experience. 
                             </p>
                             
-                            <div className="glass-panel inline-block p-10 md:p-16 rounded-xl border border-mcgy-gold/50">
+                            <div className="glass-panel inline-block p-6 md:p-10 rounded-xl border border-mcgy-gold/50">
                                 <p className="uppercase tracking-[0.3em] font-bold text-sm text-mcgy-gold mb-4">Secure Your Session</p>
                                 <p className="text-4xl md:text-6xl font-bold text-white mb-8 tracking-widest neon-text">592-XXX</p>
                                 
