@@ -20,6 +20,7 @@
                             black: 'rgb(var(--mc-bg) / <alpha-value>)',
                             dark: 'rgb(var(--mc-surface) / <alpha-value>)',
                             red: 'rgb(var(--mc-accent) / <alpha-value>)',
+                            purple: 'rgb(var(--mc-purple) / <alpha-value>)',
                             gold: 'rgb(var(--mc-gold) / <alpha-value>)',
                         }
                     },
@@ -195,7 +196,7 @@
 
                     {/* Phone a Barbie Section (Bottom) */}
                     <div className="w-full bg-mcgy-dark py-16 border-y border-white/10 relative overflow-hidden">
-                        <div className="absolute right-0 top-0 w-full md:w-1/2 h-full bg-gradient-to-l from-mcgy-red/20 to-transparent pointer-events-none"></div>
+                        <div className="absolute right-0 top-0 w-full md:w-1/2 h-full bg-gradient-to-l from-mcgy-purple/50 to-transparent pointer-events-none"></div>
                         <div className="max-w-5xl mx-auto px-4 text-center relative z-10">
                             <div className="inline-flex items-center justify-center p-6 bg-black rounded-full border-2 border-mcgy-red mb-8 neon-border text-mcgy-red">
                                 <VideoIcon />
@@ -382,7 +383,7 @@
                 return (
                     <div className="pt-12 pb-16 max-w-md mx-auto px-4 min-h-[70vh] flex flex-col items-center justify-center">
                         <div className="glass-panel p-8 rounded-xl border border-mcgy-red/50 w-full relative overflow-hidden">
-                            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-mcgy-red via-mcgy-gold to-mcgy-red"></div>
+                            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-mcgy-red via-mcgy-purple to-mcgy-gold"></div>
                             <h2 className="text-3xl text-white mb-6 text-center">Staff Access</h2>
                             <p className="text-gray-400 text-xs text-center mb-6 tracking-widest uppercase">Authorized Personnel Only</p>
                             <form onSubmit={handleLogin} className="space-y-6">

@@ -1,4 +1,5 @@
 /* Shared look with the Magic City app (mc-gyapp/frontend/src/styles.css).
+   Both use the same red, purple and gold. The website leads with red and black, the app with purple and gold.
    Change a colour here and the whole page follows. Values are red green blue. */
 :root {
     --mc-bg: 5 5 5;
@@ -6,8 +7,10 @@
     --mc-text: 245 241 240;
     --mc-muted: 176 165 165;
     --mc-accent: 225 6 0;
+    --mc-purple: 139 47 201;
     --mc-gold: 212 175 55;
-    --mc-line: 51 38 38;
+    --mc-line: 58 34 58;
+    --mc-blend: linear-gradient(90deg, rgb(var(--mc-accent)), rgb(var(--mc-purple)), rgb(var(--mc-gold)));
     color-scheme: dark;
 }
 
@@ -26,7 +29,8 @@ body h1, body h2, body h3 { font-family: Georgia, "Times New Roman", serif; font
     display: flex; align-items: center; gap: .75rem;
     padding: .4rem 1rem;
     background: rgb(var(--mc-surface));
-    border-bottom: 1px solid rgb(var(--mc-line));
+    border-bottom: 2px solid;
+    border-image: var(--mc-blend) 1;
 }
 .mc-brand { flex: none; }
 .mc-brand img { display: block; height: 52px; width: auto; }
@@ -37,7 +41,7 @@ body h1, body h2, body h3 { font-family: Georgia, "Times New Roman", serif; font
 
 /* Hero banner */
 .mc-hero { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 0; text-align: center; }
-.mc-hero > img { display: block; width: 100%; aspect-ratio: 1366 / 768; object-fit: cover; border-radius: 16px; }
+.mc-hero > img { display: block; width: 100%; aspect-ratio: 1366 / 768; object-fit: cover; border-radius: 16px; box-shadow: 0 0 60px rgb(var(--mc-purple) / .45); }
 .mc-hero-text { padding: 1.5rem 0 .5rem; }
 .mc-hero-text h1 { font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 700; margin-bottom: .5rem; }
 .mc-hero-text p { color: rgb(var(--mc-muted)); max-width: 36rem; margin: 0 auto 1.25rem; }
@@ -48,7 +52,7 @@ body h1, body h2, body h3 { font-family: Georgia, "Times New Roman", serif; font
     background: rgb(var(--mc-accent)); color: #fff; font-weight: 600; cursor: pointer;
 }
 .mc-btn:hover { filter: brightness(1.12); }
-.mc-btn.alt { background: transparent; border-color: rgb(var(--mc-line)); color: rgb(var(--mc-text)); }
+.mc-btn.alt { background: rgb(var(--mc-purple) / .25); border-color: rgb(var(--mc-purple)); color: rgb(var(--mc-text)); }
 .mc-tag { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: rgb(var(--mc-gold)); color: #1c1414; font-size: .75rem; font-weight: 700; }
 
 .glass-panel { background: rgb(var(--mc-surface)); border: 1px solid rgb(var(--mc-line)); }
@@ -57,7 +61,7 @@ body h1, body h2, body h3 { font-family: Georgia, "Times New Roman", serif; font
 .neon-border { border-color: rgb(var(--mc-accent)); }
 
 /* The Guyana banner has a black background, so the footer is black too */
-.mc-footer { background: #000; border-top: 1px solid rgb(var(--mc-line)); padding: 1rem 1rem 2rem; text-align: center; }
+.mc-footer { background: #000; border-top: 2px solid; border-image: var(--mc-blend) 1; padding: 1rem 1rem 2rem; text-align: center; }
 .mc-footer img { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
 .mc-footer p { color: rgb(var(--mc-muted)); font-size: .85rem; }
 
