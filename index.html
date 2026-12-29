@@ -66,12 +66,12 @@
         ];
 
         const EVENTS = [
-            { id: 1, title: 'Neon Nights', date: 'Every Friday', desc: "The city's premier glowing experience." },
-            { id: 2, title: 'Soca Sundays', date: 'Every Sunday', desc: 'End the week with the best Caribbean vibes.' },
-            { id: 3, title: 'VIP Gold Edition', date: 'Last Saturday of the Month', desc: 'Exclusive bottle service event.' },
+            { id: 1, title: 'Striptease Thursdays', date: 'Every Thursday' },
+            { id: 2, title: 'You Me & Magic', date: 'Every Friday' },
+            { id: 3, title: 'R&B Sundays', date: 'Every Sunday' },
         ];
 
-        // Past events. Newest first.
+        // Event flyers, shown under Upcoming Events.
         const FLYERS = [
             { title: 'We Own the City', when: 'Saturday 14 November, 8 PM', img: 'resources/images/flyer-we-own-the-city.jpg', bg: '#0b0a1c', link: 'https://www.tiktok.com/@magiccitygy/photo/7708134946883292446' },
             { title: 'Wild Thoughts', when: 'Halloween Saturday, 31 October, 8 PM', img: 'resources/images/flyer-wild-thoughts.jpg', bg: '#1a1512', link: 'https://www.tiktok.com/@magiccitygy/video/7702910882552007967' },
@@ -200,13 +200,13 @@
                                 <div key={ev.id}>
                                     <span className="mc-tag">{ev.date}</span>
                                     <h3>{ev.title}</h3>
-                                    <p>{ev.desc}</p>
+                                    {ev.desc && <p>{ev.desc}</p>}
                                 </div>
                             ))}
                         </div>
 
-                        <h2 className="mc-sub">From the <em>flyers</em></h2>
-                        <p className="mc-note">Past nights at Magic City. Tap a flyer for the original post.</p>
+                        <h2 className="mc-sub">Upcoming <em>Events</em></h2>
+                        <p className="mc-note">Tap a flyer for the full post.</p>
                         <div className="mc-flyers">
                             {FLYERS.map(f => (
                                 <a key={f.title} href={f.link} target="_blank" rel="noopener noreferrer">
